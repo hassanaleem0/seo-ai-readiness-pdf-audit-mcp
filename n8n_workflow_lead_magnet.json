@@ -3,26 +3,132 @@
   "license": "MIT",
   "nodes": [
     {
-      "name": "Inbound Lead Form Webhook",
-      "type": "n8n-nodes-base.webhook",
       "parameters": {
-        "path": "seo-geo-pdf-audit",
-        "httpMethod": "POST"
-      }
+        "content": "## 1. Overview & Cost\n\nThis workflow automates an agency lead-magnet funnel with zero Chromium overhead:\n\n1. **Inbound Lead Webhook** receives a prospect's `website` and `company` via HTTP `POST`.\n2. **Agency Branding Node** applies your `brandName`, `brandPrimaryHex`, `maxPages`, and PDF toggle.\n3. **Apify Server Actor (`/v1/audit`)** runs a pure-HTTP 7-pillar Technical SEO, 11-bot AI Search (GEO), AEO & 2026 Schema audit and generates a branded 8-page vector PDF + interactive HTML report.\n4. **IF Router (`overallScore < 85`)** splits hot low-score prospects to a sales alert payload and returns `pdfDownloadUrl` + `htmlReportUrl` to the webhook caller.\n\n**Transparent Cost (`Pay-Per-Event`):**\n- `~$0.045` per 5-page branded PDF audit (`$0.002/page` + `$0.035/PDF`)\n- Interactive HTML dashboard: **Included free**\n- Failed, unreachable, or SSRF-blocked URLs: **`$0.00`**",
+        "height": 380,
+        "width": 440,
+        "color": 5
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Overview & Cost",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -180
+      ]
     },
     {
-      "name": "Run White-Label SEO & GEO PDF Audit (Apify)",
-      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "content": "## 2. Setup Instructions\n\n1. **Add Apify Authentication:** Open **Run White-Label SEO & GEO PDF Audit (Apify)** and select or create an **HTTP Header Auth** credential:\n   - Name: `Authorization`\n   - Value: `Bearer <YOUR_APIFY_TOKEN>`\n   *(Self-hosted alternative: switch Auth to None and set header `Authorization` to `Bearer {{$env.APIFY_TOKEN}}`.)*\n2. **Customize Agency Branding:** Edit `brandName`, `brandPrimaryHex`, and `maxPages` inside **Set Agency Branding & Defaults**.\n3. **Wire Your Alert / CRM:** Connect Slack, HubSpot, Pipedrive, or Gmail after **Prepare Low-Score Sales Alert**.\n4. **Test the Webhook:** Activate or listen on `POST /webhook/seo-geo-pdf-audit` with sample JSON:\n```json\n{\n  \"website\": \"https://crawlee.dev/\",\n  \"company\": \"Acme Corp\"\n}\n```",
+        "height": 380,
+        "width": 480,
+        "color": 4
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        280,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Customization & Links\n\n**Resources:**\n- **Apify Store Actor:** https://apify.com/cubepk/seo-ai-readiness-pdf-audit\n- **90-Second YouTube Demo:** https://youtu.be/DM41iTpWD1k\n- **MIT Companion Repo:** https://github.com/hassanaleem0/seo-ai-readiness-pdf-audit-mcp\n\n**Optional Enhancements:**\n- Change the lead qualification threshold (`85`) inside **Check Score Under 85**.\n- Pass `brandLogoUrl` or `brandCtaUrl` in the JSON body for full cover logo & closing CTA branding.\n- Increase `maxPages` (up to `50`) for deeper site audits.\n- Add BYOK `googlePagespeedApiKey` (Lighthouse 13 CWV) or `llmApiKey` (AI Executive Summary) at `$0.00` event fee.\n- License: **MIT** (template only; hosted audit engine runs on Apify Store).",
+        "height": 380,
+        "width": 480,
+        "color": 6
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Customization & Links",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        800,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "seo-geo-pdf-audit",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0010-4000-8000-000000000010",
+      "name": "Inbound Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -140,
+        360
+      ],
+      "webhookId": "d4e5f6a7-1111-4000-8000-000000000010"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1000000-0001-4000-8000-000000000001",
+              "name": "website",
+              "value": "={{ $json.body.website }}",
+              "type": "string"
+            },
+            {
+              "id": "f1000000-0002-4000-8000-000000000002",
+              "name": "company",
+              "value": "={{ $json.body.company || 'Prospect' }}",
+              "type": "string"
+            },
+            {
+              "id": "f1000000-0003-4000-8000-000000000003",
+              "name": "brandName",
+              "value": "Your Agency",
+              "type": "string"
+            },
+            {
+              "id": "f1000000-0004-4000-8000-000000000004",
+              "name": "brandPrimaryHex",
+              "value": "#1A73E8",
+              "type": "string"
+            },
+            {
+              "id": "f1000000-0005-4000-8000-000000000005",
+              "name": "maxPages",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "f1000000-0006-4000-8000-000000000006",
+              "name": "generatePdf",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0020-4000-8000-000000000020",
+      "name": "Set Agency Branding & Defaults",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        120,
+        360
+      ]
+    },
+    {
       "parameters": {
         "method": "POST",
         "url": "https://cubepk--seo-ai-readiness-pdf-audit.apify.actor/v1/audit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer {{$env.APIFY_TOKEN}}"
-            },
             {
               "name": "Content-Type",
               "value": "application/json"
@@ -31,23 +137,299 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\"targetUrl\": \"{{$json.body.website}}\", \"maxPages\": 5, \"generatePdf\": true, \"brandName\": \"Your Agency\", \"clientName\": \"{{$json.body.company}}\", \"brandPrimaryHex\": \"#1A73E8\"}"
-      }
+        "jsonBody": "={{ JSON.stringify({ targetUrl: $json.website, maxPages: $json.maxPages, generatePdf: $json.generatePdf, brandName: $json.brandName, clientName: $json.company, brandPrimaryHex: $json.brandPrimaryHex }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "a1b2c3d4-0030-4000-8000-000000000030",
+      "name": "Run White-Label SEO & GEO PDF Audit (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        380,
+        360
+      ]
     },
     {
-      "name": "Route Low-Score Prospects to Slack / CRM",
-      "type": "n8n-nodes-base.if",
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
             {
-              "value1": "={{$json.overallScore}}",
-              "operation": "smaller",
-              "value2": 85
+              "id": "b7c4a19e-8d12-4c9a-9f32-11a2b3c4d5e6",
+              "leftValue": "={{ $json.overallScore }}",
+              "rightValue": 85,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0040-4000-8000-000000000040",
+      "name": "Check Score Under 85",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        660,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f2000000-0001-4000-8000-000000000001",
+              "name": "priority",
+              "value": "high",
+              "type": "string"
+            },
+            {
+              "id": "f2000000-0002-4000-8000-000000000002",
+              "name": "route",
+              "value": "sales-alert",
+              "type": "string"
+            },
+            {
+              "id": "f2000000-0003-4000-8000-000000000003",
+              "name": "company",
+              "value": "={{ $('Set Agency Branding & Defaults').item.json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "f2000000-0004-4000-8000-000000000004",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "f2000000-0005-4000-8000-000000000005",
+              "name": "overallScore",
+              "value": "={{ $json.overallScore }}",
+              "type": "number"
+            },
+            {
+              "id": "f2000000-0006-4000-8000-000000000006",
+              "name": "grade",
+              "value": "={{ $json.grade }}",
+              "type": "string"
+            },
+            {
+              "id": "f2000000-0007-4000-8000-000000000007",
+              "name": "issuesCount",
+              "value": "={{ $json.issuesCount }}",
+              "type": "number"
+            },
+            {
+              "id": "f2000000-0008-4000-8000-000000000008",
+              "name": "criticalCount",
+              "value": "={{ $json.criticalCount }}",
+              "type": "number"
+            },
+            {
+              "id": "f2000000-0009-4000-8000-000000000009",
+              "name": "alertMessage",
+              "value": "={{ 'Hot Lead: ' + $('Set Agency Branding & Defaults').item.json.company + ' (' + $json.url + ') scored ' + $json.overallScore + '/100 (' + $json.grade + ') with ' + $json.criticalCount + ' critical issues.' }}",
+              "type": "string"
+            },
+            {
+              "id": "f2000000-0010-4000-8000-000000000010",
+              "name": "pdfDownloadUrl",
+              "value": "={{ $json.pdfDownloadUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "f2000000-0011-4000-8000-000000000011",
+              "name": "htmlReportUrl",
+              "value": "={{ $json.htmlReportUrl }}",
+              "type": "string"
             }
           ]
-        }
-      }
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0050-4000-8000-000000000050",
+      "name": "Prepare Low-Score Sales Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        940,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f3000000-0001-4000-8000-000000000001",
+              "name": "priority",
+              "value": "standard",
+              "type": "string"
+            },
+            {
+              "id": "f3000000-0002-4000-8000-000000000002",
+              "name": "route",
+              "value": "healthy-summary",
+              "type": "string"
+            },
+            {
+              "id": "f3000000-0003-4000-8000-000000000003",
+              "name": "company",
+              "value": "={{ $('Set Agency Branding & Defaults').item.json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "f3000000-0004-4000-8000-000000000004",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "f3000000-0005-4000-8000-000000000005",
+              "name": "overallScore",
+              "value": "={{ $json.overallScore }}",
+              "type": "number"
+            },
+            {
+              "id": "f3000000-0006-4000-8000-000000000006",
+              "name": "grade",
+              "value": "={{ $json.grade }}",
+              "type": "string"
+            },
+            {
+              "id": "f3000000-0007-4000-8000-000000000007",
+              "name": "pdfDownloadUrl",
+              "value": "={{ $json.pdfDownloadUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "f3000000-0008-4000-8000-000000000008",
+              "name": "htmlReportUrl",
+              "value": "={{ $json.htmlReportUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0060-4000-8000-000000000060",
+      "name": "Prepare Healthy-Score Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        940,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0070-4000-8000-000000000070",
+      "name": "Return Audit Links (Webhook Response)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1220,
+        360
+      ]
     }
-  ]
+  ],
+  "connections": {
+    "Inbound Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "Set Agency Branding & Defaults",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Agency Branding & Defaults": {
+      "main": [
+        [
+          {
+            "node": "Run White-Label SEO & GEO PDF Audit (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run White-Label SEO & GEO PDF Audit (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Check Score Under 85",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Score Under 85": {
+      "main": [
+        [
+          {
+            "node": "Prepare Low-Score Sales Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Healthy-Score Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Low-Score Sales Alert": {
+      "main": [
+        [
+          {
+            "node": "Return Audit Links (Webhook Response)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Healthy-Score Summary": {
+      "main": [
+        [
+          {
+            "node": "Return Audit Links (Webhook Response)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
 }
