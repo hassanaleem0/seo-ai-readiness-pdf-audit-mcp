@@ -4,6 +4,10 @@ Companion repository containing public preview screenshots, an MIT-licensed n8n 
 
 > Note: This companion repo distributes public assets, integration templates, and MCP registry metadata only. The hosted audit engine runs on Apify Store (`cubepk/seo-ai-readiness-pdf-audit`).
 
+## 90-Second Video Walkthrough
+
+[![Watch 90-Second Walkthrough](https://img.youtube.com/vi/DM41iTpWD1k/hqdefault.jpg)](https://www.youtube.com/watch?v=DM41iTpWD1k)
+
 ## Sample 8-Page White-Label PDF Previews
 
 | Page 1: Cover & KPI Gauges | Page 3: Live 3-Class AI Bot Matrix | Page 7: Stack-Aware Fix Playbook |
