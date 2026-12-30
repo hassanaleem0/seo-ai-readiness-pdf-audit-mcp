@@ -1,0 +1,53 @@
+{
+  "name": "White-Label SEO, GEO & AI-Readiness 8-Page PDF Lead Magnet (Apify Server Actor)",
+  "license": "MIT",
+  "nodes": [
+    {
+      "name": "Inbound Lead Form Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "path": "seo-geo-pdf-audit",
+        "httpMethod": "POST"
+      }
+    },
+    {
+      "name": "Run White-Label SEO & GEO PDF Audit (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "method": "POST",
+        "url": "https://cubepk--seo-ai-readiness-pdf-audit.apify.actor/v1/audit",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.APIFY_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"targetUrl\": \"{{$json.body.website}}\", \"maxPages\": 5, \"generatePdf\": true, \"brandName\": \"Your Agency\", \"clientName\": \"{{$json.body.company}}\", \"brandPrimaryHex\": \"#1A73E8\"}"
+      }
+    },
+    {
+      "name": "Route Low-Score Prospects to Slack / CRM",
+      "type": "n8n-nodes-base.if",
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json.overallScore}}",
+              "operation": "smaller",
+              "value2": 85
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
