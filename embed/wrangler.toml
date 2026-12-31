@@ -1,0 +1,16 @@
+name = "apfy-seo-audit-widget-proxy"
+main = "cloudflare-worker-proxy.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+# Exact origin allowed to call this Worker (no wildcard *; fails closed HTTP 500 if missing)
+ALLOWED_ORIGIN = "https://your-site.example"
+# Must match your Cloudflare Turnstile widget hostname (fails closed HTTP 500 if missing)
+EXPECTED_TURNSTILE_HOST = "your-site.example"
+
+# Set secrets via CLI (NEVER commit tokens here; fails closed HTTP 500 if missing):
+#   wrangler secret put APIFY_TOKEN
+#   wrangler secret put TURNSTILE_SECRET
+#
+# Optional: For strict global rate limits across Cloudflare PoPs, attach a Durable Object
+# quota counter binding in addition to the in-isolate CF-Connecting-IP fallback.

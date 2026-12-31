@@ -1,0 +1,163 @@
+{
+  "name": "APFY-02 Teaser Widget Relay (MIT, Buyer-Token-Only)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Required Setup & Edge Rate Limiting\n\n1. Set environment variables `TURNSTILE_SECRET` (or `TURNSTILE_SECRET_KEY`) and `EXPECTED_TURNSTILE_HOST` (fails closed HTTP 500 if missing).\n2. Configure your own **Apify Bearer Token (Header Auth)** credential on the `Call APFY-02 Teaser` node.\n3. **Upstream Rate Limiting Required:** Place Cloudflare WAF rate limiting, Nginx `limit_req`, or Traefik rate-limit middleware in front of this webhook before exposing it publicly to prevent abusive token spend.",
+        "height": 240,
+        "width": 440,
+        "color": 4
+      },
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c01",
+      "name": "Setup & Rate Limit Guard",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [220, 20]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "apfy-seo-teaser",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c02",
+      "name": "Widget Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{Boolean($env.TURNSTILE_SECRET || $env.TURNSTILE_SECRET_KEY) && Boolean($env.EXPECTED_TURNSTILE_HOST)}}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c03",
+      "name": "Config Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [440, 320]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"error\": \"Proxy misconfigured\"}",
+        "options": { "responseCode": 500 }
+      },
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c04",
+      "name": "Respond 500",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [660, 480]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "secret", "value": "={{$env.TURNSTILE_SECRET || $env.TURNSTILE_SECRET_KEY}}" },
+            { "name": "response", "value": "={{$json.body.turnstileToken}}" }
+          ]
+        },
+        "options": { "timeout": 8000 }
+      },
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c05",
+      "name": "Verify Turnstile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, 260]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.success === true && $json.action === 'audit' && Boolean($env.EXPECTED_TURNSTILE_HOST) && $json.hostname === $env.EXPECTED_TURNSTILE_HOST}}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c06",
+      "name": "Turnstile Passed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [880, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://cubepk--seo-ai-readiness-pdf-audit.apify.actor/v1/audit/teaser",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"targetUrl\": \"{{$('Widget Webhook').item.json.body.targetUrl}}\"}",
+        "options": { "timeout": 15000 }
+      },
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c07",
+      "name": "Call APFY-02 Teaser (Buyer Token)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1100, 180],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "CONFIGURE_YOUR_OWN_HEADER_AUTH",
+          "name": "Apify Bearer Token (Header Auth)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{$json}}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c08",
+      "name": "Respond 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1320, 180]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"error\": \"Verification failed\"}",
+        "options": { "responseCode": 403 }
+      },
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c09",
+      "name": "Respond 403",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1100, 380]
+    }
+  ],
+  "connections": {
+    "Widget Webhook": { "main": [[{ "node": "Config Valid?", "type": "main", "index": 0 }]] },
+    "Config Valid?": {
+      "main": [
+        [{ "node": "Verify Turnstile", "type": "main", "index": 0 }],
+        [{ "node": "Respond 500", "type": "main", "index": 0 }]
+      ]
+    },
+    "Verify Turnstile": { "main": [[{ "node": "Turnstile Passed?", "type": "main", "index": 0 }]] },
+    "Turnstile Passed?": {
+      "main": [
+        [{ "node": "Call APFY-02 Teaser (Buyer Token)", "type": "main", "index": 0 }],
+        [{ "node": "Respond 403", "type": "main", "index": 0 }]
+      ]
+    },
+    "Call APFY-02 Teaser (Buyer Token)": { "main": [[{ "node": "Respond 200", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}

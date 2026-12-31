@@ -20,7 +20,7 @@ Real unedited pages rendered by this Actor (custom agency branding, zero vendor 
 
 ### Page 3: Live 11-Bot AI Search Access Matrix
 
-![Live 3-class 11-bot AI search and training crawler access matrix checking robots.txt and WAF status](./assets/preview_02_ai_bot_matrix.png)
+![Live 4-class 11-bot AI search, training, user fetcher, and usage control crawler access matrix checking robots.txt and WAF status](./assets/preview_02_ai_bot_matrix.png)
 
 ### Page 7: Stack-Aware Copy-Paste Fix Playbook
 
@@ -67,6 +67,10 @@ curl -X POST "https://cubepk--seo-ai-readiness-pdf-audit.apify.actor/v1/audit" \
 ## n8n Lead Magnet Workflow (MIT)
 
 Import [`n8n_workflow_lead_magnet.json`](./n8n_workflow_lead_magnet.json) into n8n and configure an `HTTP Header Auth` credential with your `APIFY_TOKEN` to receive a webhook lead, generate a branded 8-page PDF audit, and route low-scoring prospects (`overallScore < 85`) to Slack or your CRM.
+
+## Webmaster Front-End Embed Kit (MIT)
+
+See [`embed/README.md`](./embed/README.md) for the buyer-token-only Shadow DOM `<apfy-seo-audit-widget>` web component, fail-closed Cloudflare Worker proxy (`cloudflare-worker-proxy.js`), WordPress shortcode plugin, and Turnstile-verified n8n widget relay (`n8n_widget_relay.json`). Your Apify token never enters browser JavaScript.
 
 ## Ready-to-Run Apify Example Tasks
 
