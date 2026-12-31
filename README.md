@@ -1,6 +1,8 @@
-# White-Label SEO & GEO Audit (PDF Report) - MCP & Automation Companion
+![White-Label SEO, GEO and AI Audit hero banner](./assets/hero_banner_1800x900.png)
 
-Companion repository containing public preview screenshots, an MIT-licensed n8n lead-magnet workflow template, and the Official MCP Registry manifest (`server.json`) for the **[White-Label SEO & GEO Audit (PDF Report)](https://apify.com/cubepk/seo-ai-readiness-pdf-audit)** Apify Server Actor.
+# White-Label SEO, GEO & AI Audit (PDF & HTML) - MCP & Automation Companion
+
+Companion repository containing the `1800x900` hero banner, full-width preview screenshots, an MIT-licensed n8n lead-magnet workflow template, and the Official MCP Registry manifest (`server.json`) for the **[White-Label SEO, GEO & AI Audit (PDF & HTML)](https://apify.com/cubepk/seo-ai-readiness-pdf-audit)** Apify Server Actor.
 
 > Note: This companion repo distributes public assets, integration templates, and MCP registry metadata only. The hosted audit engine runs on Apify Store (`cubepk/seo-ai-readiness-pdf-audit`).
 
@@ -10,14 +12,25 @@ Companion repository containing public preview screenshots, an MIT-licensed n8n 
 
 ## Sample 8-Page White-Label PDF Previews
 
-| Page 1: Cover & KPI Gauges | Page 3: Live 3-Class AI Bot Matrix | Page 7: Stack-Aware Fix Playbook |
-| :---: | :---: | :---: |
-| ![Cover and KPI gauges](./assets/preview_01_cover.png) | ![Live 3-class AI bot access matrix](./assets/preview_02_ai_bot_matrix.png) | ![Copy-paste stack-aware remediation playbook](./assets/preview_03_fix_playbook.png) |
+Real unedited pages rendered by this Actor (custom agency branding, zero vendor watermarks):
+
+### Page 1: Executive Cover & KPI Gauges
+
+![White-label SEO, GEO and AI audit cover page with overall score gauges and executive verdict](./assets/preview_01_cover.png)
+
+### Page 3: Live 11-Bot AI Search Access Matrix
+
+![Live 3-class 11-bot AI search and training crawler access matrix checking robots.txt and WAF status](./assets/preview_02_ai_bot_matrix.png)
+
+### Page 7: Stack-Aware Copy-Paste Fix Playbook
+
+![Developer-ready stack-aware remediation playbook with copy-paste code snippets and verification commands](./assets/preview_03_fix_playbook.png)
 
 ## Remote MCP Server (`streamable-http`)
 
 - **MCP Namespace:** `io.github.hassanaleem0/seo-ai-readiness-pdf-audit`
-- **Endpoint:** `https://cubepk--seo-ai-readiness-pdf-audit.apify.actor/mcp`
+- **Direct Streamable HTTP Endpoint:** `https://cubepk--seo-ai-readiness-pdf-audit.apify.actor/mcp`
+- **Hosted Apify MCP Gateway:** `https://mcp.apify.com?tools=cubepk/seo-ai-readiness-pdf-audit`
 - **Auth Header:** `Authorization: Bearer <YOUR_APIFY_TOKEN>`
 - **Primary Tool:** `audit_website_seo_geo_aeo`
 
@@ -53,7 +66,7 @@ curl -X POST "https://cubepk--seo-ai-readiness-pdf-audit.apify.actor/v1/audit" \
 
 ## n8n Lead Magnet Workflow (MIT)
 
-Import [`n8n_workflow_lead_magnet.json`](./n8n_workflow_lead_magnet.json) into n8n and set `APIFY_TOKEN` in your environment to receive a webhook lead, generate a branded 8-page PDF audit, and route low-scoring prospects (`overallScore < 85`) to Slack or your CRM.
+Import [`n8n_workflow_lead_magnet.json`](./n8n_workflow_lead_magnet.json) into n8n and configure an `HTTP Header Auth` credential with your `APIFY_TOKEN` to receive a webhook lead, generate a branded 8-page PDF audit, and route low-scoring prospects (`overallScore < 85`) to Slack or your CRM.
 
 ## Ready-to-Run Apify Example Tasks
 
